@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Music Month Community Concert 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun:    #FFC907;
+    --sky:    #38CFFF;
+    --coral:  #FF5733;
+    --orange: #FF8C00;
+    --lime:   #7ED957;
+    --mint:   #00C9B1;
+    --peach:  #FFB347;
+    --deep:   #1C1A10;
+    --sand:   #FFFBE8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--sand); color:var(--deep); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(255,251,232,0.97); backdrop-filter:blur(12px);
+    border-bottom:3px solid var(--sun);
+    padding:0.9rem 2rem; display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:2px; color:var(--deep); }
+  .nav-logo span { color:var(--coral); }
+  .nav-links { display:flex; gap:1.6rem; list-style:none; }
+  .nav-links a { text-decoration:none; font-size:0.82rem; font-weight:600; color:var(--deep); text-transform:uppercase; letter-spacing:1px; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--coral); }
+
+  /* HERO */
+  .hero {
+    min-height:100vh;
+    background:linear-gradient(175deg, #87CEEB 0%, #FFD580 45%, #FF8C42 75%, #FF5733 100%);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden; padding:7rem 2rem 6rem;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 300px 120px at 15% 25%, rgba(255,255,255,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 200px 80px at 70% 15%, rgba(255,255,255,0.3) 0%, transparent 70%);
+  }
+  .hero-sun {
+    position:absolute; top:-70px; right:-70px; width:430px; height:430px; border-radius:50%;
+    background:radial-gradient(circle, #FFF5A0 0%, #FFE000 35%, #FFC200 60%, rgba(255,140,0,0.25) 80%, transparent 100%);
+    animation:pulse-sun 5s ease-in-out infinite; pointer-events:none;
+  }
+  @keyframes pulse-sun { 0%,100%{transform:scale(1);}50%{transform:scale(1.07);} }
+  .hero-grass {
+    position:absolute; bottom:0; left:0; right:0; height:85px;
+    background:linear-gradient(180deg, transparent 0%, #4CAF50 60%, #2E7D32 100%);
+    clip-path:ellipse(55% 100% at 50% 100%); opacity:0.5; pointer-events:none;
+  }
+  .floating-notes { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .note { position:absolute; opacity:0; color:rgba(255,255,255,0.75); animation:float-note linear infinite; text-shadow:0 2px 8px rgba(0,0,0,0.15); }
+  .note:nth-child(1){left:4%;  font-size:1.6rem; animation-duration:9s;  animation-delay:0s;}
+  .note:nth-child(2){left:14%; font-size:2.4rem; animation-duration:11s; animation-delay:-3s;}
+  .note:nth-child(3){left:27%; font-size:1.3rem; animation-duration:8s;  animation-delay:-1s;}
+  .note:nth-child(4){left:42%; font-size:2rem;   animation-duration:13s; animation-delay:-5s;}
+  .note:nth-child(5){left:58%; font-size:1.8rem; animation-duration:10s; animation-delay:-2s;}
+  .note:nth-child(6){left:73%; font-size:1.4rem; animation-duration:12s; animation-delay:-4s;}
+  .note:nth-child(7){left:87%; font-size:2.2rem; animation-duration:9s;  animation-delay:-6s;}
+  @keyframes float-note {
+    0%  {transform:translateY(110vh) rotate(0deg);opacity:0;}
+    10% {opacity:0.7;} 90%{opacity:0.7;}
+    100%{transform:translateY(-10vh) rotate(25deg);opacity:0;}
+  }
+
+  .hero-content { text-align:center; position:relative; z-index:2; max-width:960px; }
+  .hero-eyebrow {
+    display:inline-block; background:var(--deep); color:var(--sun);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(1.2rem,3.5vw,2.2rem); letter-spacing:4px;
+    padding:0.6rem 2rem; border-radius:100px; margin-bottom:1.5rem;
+    animation:fade-up 0.7s ease both; box-shadow:0 4px 20px rgba(0,0,0,0.25);
+  }
+  .hero-title {
+    font-family:'Bebas Neue',sans-serif; font-size:clamp(4.5rem,13vw,10rem);
+    line-height:0.88; text-shadow:3px 4px 0px rgba(0,0,0,0.18);
+    animation:fade-up 0.7s ease 0.15s both;
+  }
+  .hero-title .t-white  { color:#fff; display:block; }
+  .hero-title .t-yellow { color:var(--sun); display:block; }
+  .hero-sub {
+    font-family:'Playfair Display',serif; font-style:italic;
+    font-size:clamp(1.1rem,3vw,1.55rem); color:rgba(255,255,255,0.92);
+    text-shadow:0 1px 4px rgba(0,0,0,0.2); margin:1.5rem 0 2rem;
+    animation:fade-up 0.7s ease 0.3s both;
+  }
+
+  /* COUNTDOWN */
+  .countdown-wrap {
+    display:inline-flex; gap:1.2rem; margin-bottom:2.2rem; flex-wrap:wrap; justify-content:center;
+    animation:fade-up 0.7s ease 0.4s both;
+  }
+  .cd-title { width:100%; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,0.8); margin-bottom:0.4rem; display:block; }
+  .cd-box { background:rgba(255,255,255,0.22); border:2px solid rgba(255,255,255,0.55); backdrop-filter:blur(8px); border-radius:16px; padding:1rem 1.4rem; text-align:center; min-width:82px; }
+  .cd-num { font-family:'Bebas Neue',sans-serif; font-size:2.8rem; line-height:1; color:#fff; display:block; text-shadow:0 2px 8px rgba(0,0,0,0.2); }
+  .cd-lbl { font-size:0.63rem; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,0.8); margin-top:0.2rem; display:block; }
+
+  .hero-cta { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation:fade-up 0.7s ease 0.55s both; }
+  .btn-primary { background:var(--coral); color:#fff; padding:1rem 2.5rem; border-radius:100px; text-decoration:none; font-weight:700; font-size:0.95rem; text-transform:uppercase; letter-spacing:1px; border:none; cursor:pointer; display:inline-block; box-shadow:0 6px 20px rgba(255,87,51,0.4); transition:transform 0.2s, box-shadow 0.2s; }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(255,87,51,0.5); }
+  .btn-outline-white { background:transparent; color:#fff; padding:1rem 2.5rem; border-radius:100px; text-decoration:none; font-weight:600; font-size:0.95rem; text-transform:uppercase; letter-spacing:1px; border:2px solid rgba(255,255,255,0.7); transition:background 0.2s, border-color 0.2s; display:inline-block; }
+  .btn-outline-white:hover { background:rgba(255,255,255,0.15); border-color:#fff; }
+  @keyframes fade-up { from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);} }
+  .hero-wave { position:absolute; bottom:-2px; left:0; right:0; pointer-events:none; }
+
+  /* TICKER */
+  .ticker { background:var(--sun); color:var(--deep); padding:0.65rem 0; overflow:hidden; white-space:nowrap; }
+  .ticker-inner { display:inline-block; font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:3px; animation:ticker 22s linear infinite; }
+  @keyframes ticker { from{transform:translateX(100vw);}to{transform:translateX(-100%);} }
+
+  /* VIDEO */
+  .video-section { background:linear-gradient(180deg, #1a3a1a 0%, #0d2010 100%); padding:4rem 0 0; }
+  .video-label { text-align:center; padding:0 2rem 2rem; font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:3px; color:var(--sun); }
+  .video-full { width:100%; display:block; max-height:85vh; object-fit:cover; }
+
+  /* SECTIONS */
+  section { padding:5.5rem 2rem; }
+  .container { max-width:1100px; margin:0 auto; }
+  .section-label { font-size:0.73rem; text-transform:uppercase; letter-spacing:3px; font-weight:700; color:var(--coral); margin-bottom:0.6rem; }
+  .section-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); line-height:1; color:var(--deep); }
+  .acc-sun   { color:var(--orange); }
+  .acc-coral { color:var(--coral); }
+  .acc-lime  { color:#2E8B45; }
+
+  /* DETAILS */
+  .details-section { background:linear-gradient(135deg, #FFF9D6 0%, #FFF3B0 100%); }
+  .details-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.5rem; margin-top:3rem; }
+  .detail-card { background:#fff; border:2px solid var(--sun); border-radius:20px; padding:2rem 1.5rem; box-shadow:4px 4px 0 var(--sun); transition:transform 0.2s, box-shadow 0.2s; }
+  .detail-card:hover { transform:translateY(-5px); box-shadow:6px 8px 0 var(--sun); }
+  .detail-card:nth-child(2){ border-color:var(--coral); box-shadow:4px 4px 0 var(--coral); }
+  .detail-card:nth-child(2):hover{ box-shadow:6px 8px 0 var(--coral); }
+  .detail-card:nth-child(3){ border-color:var(--lime); box-shadow:4px 4px 0 var(--lime); }
+  .detail-card:nth-child(3):hover{ box-shadow:6px 8px 0 var(--lime); }
+  .detail-card:nth-child(4){ border-color:var(--sky); box-shadow:4px 4px 0 var(--sky); }
+  .detail-card:nth-child(4):hover{ box-shadow:6px 8px 0 var(--sky); }
+  .detail-icon { font-size:2.5rem; margin-bottom:1rem; display:block; }
+  .detail-card h3 { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:1px; color:var(--deep); margin-bottom:0.5rem; }
+  .detail-card p  { font-size:0.95rem; color:#555; line-height:1.65; }
+  .free-badge { display:inline-block; background:var(--lime); color:var(--deep); font-weight:700; font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; padding:0.3rem 1rem; border-radius:100px; margin-top:0.75rem; }
+
+  /* PERFORMERS */
+  .performer-section { background:linear-gradient(160deg, #0d2010 0%, #1a3a1a 50%, #2E7D32 100%); }
+  .performer-section .section-label { color:#C8F080; }
+  .performer-section .section-title { color:#fff; }
+  .performer-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:3rem; }
+  @media(max-width:700px){ .performer-grid{ grid-template-columns:1fr; } }
+  .performer-card { border-radius:24px; border:3px solid var(--sun); background:rgba(255,255,255,0.07); backdrop-filter:blur(10px); color:#fff; padding:2.5rem 2rem; text-align:center; }
+  .performer-card.headliner { border-color:var(--coral); }
+  .performer-avatar { width:100px; height:100px; border-radius:50%; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-size:2.8rem; background:linear-gradient(135deg,var(--coral),var(--peach)); box-shadow:0 6px 20px rgba(255,87,51,0.4); }
+  .performer-badge { display:inline-block; background:var(--sun); color:var(--deep); font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; padding:0.3rem 1rem; border-radius:100px; margin-bottom:1rem; }
+  .performer-badge.open { background:var(--mint); color:#fff; }
+  .performer-card h3 { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:1px; color:#fff; margin-bottom:0.5rem; }
+  .performer-card p  { font-size:0.9rem; color:rgba(255,255,255,0.72); line-height:1.65; }
+  .kamillion-photo { width:100%; max-width:280px; border-radius:16px; margin:1.2rem auto 0; display:block; border:3px solid var(--coral); box-shadow:0 8px 30px rgba(255,87,51,0.4); object-fit:cover; }
+  .signup-form-wrap { background:rgba(255,255,255,0.06); border:1px dashed rgba(255,255,255,0.3); border-radius:16px; padding:1.5rem; margin-top:1.5rem; text-align:left; }
+  .signup-form-wrap label { display:block; font-size:0.73rem; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,0.5); margin-bottom:0.3rem; }
+  .signup-form-wrap input,
+  .signup-form-wrap textarea { width:100%; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); border-radius:8px; padding:0.6rem 0.9rem; color:#fff; font-family:'DM Sans',sans-serif; font-size:0.9rem; margin-bottom:0.9rem; }
+  .signup-form-wrap input::placeholder,
+  .signup-form-wrap textarea::placeholder { color:rgba(255,255,255,0.3); }
+  .signup-form-wrap textarea { height:80px; resize:none; }
+  .btn-mint { background:var(--mint); color:#fff; padding:0.75rem 1.5rem; border-radius:100px; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; border:none; cursor:pointer; width:100%; transition:opacity 0.2s; }
+  .btn-mint:hover { opacity:0.85; }
+  .form-msg { display:none; padding:0.9rem; border-radius:10px; font-weight:500; text-align:center; margin-top:0.5rem; font-size:0.9rem; }
+  .form-msg.show { display:block; }
+  .form-msg.success { background:rgba(0,201,177,0.25); color:#fff; }
+
+  /* ABOUT */
+  .about-section { background:linear-gradient(135deg, #FFF9D6 0%, #E8F8E8 100%); }
+  .about-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; margin-top:1rem; }
+  @media(max-width:700px){ .about-inner{ grid-template-columns:1fr; gap:2rem; } }
+  .about-text p { font-size:1.03rem; line-height:1.8; color:#444; margin-bottom:1.1rem; }
+  .about-visual { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .stat-card { border-radius:18px; padding:1.5rem; text-align:center; }
+  .stat-card:nth-child(1){ background:var(--coral); color:#fff; }
+  .stat-card:nth-child(2){ background:var(--sky);   color:var(--deep); }
+  .stat-card:nth-child(3){ background:var(--sun);   color:var(--deep); }
+  .stat-card:nth-child(4){ background:var(--lime);  color:var(--deep); }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; line-height:1; display:block; }
+  .stat-lbl { font-size:0.78rem; font-weight:600; margin-top:0.3rem; }
+
+  /* MAP */
+  .map-section { background:linear-gradient(160deg, #87CEEB 0%, #4FC3F7 100%); }
+  .map-section .section-label { color:var(--deep); opacity:0.7; }
+  .map-section .section-title { color:var(--deep); }
+  .map-container { margin-top:2.5rem; border-radius:20px; overflow:hidden; border:4px solid #fff; box-shadow:0 10px 40px rgba(0,0,0,0.15); }
+  .map-container iframe { width:100%; height:460px; border:none; display:block; }
+  .map-address { background:#fff; border-radius:16px; padding:1.3rem 1.5rem; margin-top:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+  .map-address span { font-size:1.6rem; }
+  .map-address p { font-size:1rem; color:#444; }
+  .map-address strong { color:var(--deep); }
+  .directions-btn { margin-left:auto; background:var(--coral); color:#fff; padding:0.75rem 1.5rem; border-radius:100px; text-decoration:none; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; white-space:nowrap; transition:opacity 0.2s; }
+  .directions-btn:hover { opacity:0.88; }
+
+  /* REGISTER */
+  .register-section { background:linear-gradient(135deg, #FFF9D6 0%, #FFF3B0 100%); }
+  .register-section .section-title { color:var(--deep); }
+  .register-intro { text-align:center; font-size:1.05rem; color:#555; margin:0.75rem 0 2.5rem; }
+  .zeffy-frame-wrap {
+    max-width:800px; margin:0 auto;
+    border-radius:20px; overflow:hidden;
+    border:3px solid var(--sun);
+    box-shadow:0 8px 40px rgba(0,0,0,0.1);
+    background:#fff;
+  }
+  .zeffy-frame-wrap iframe {
+    width:100%; height:600px; border:none; display:block;
+  }
+  .zeffy-fallback-btn {
+    display:block; text-align:center; margin:1.5rem auto 0;
+    max-width:320px; padding:1rem 2rem; border-radius:100px;
+    background:var(--coral); color:#fff;
+    font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:1px;
+    text-decoration:none; box-shadow:0 6px 20px rgba(255,87,51,0.35);
+    transition:transform 0.2s;
+  }
+  .zeffy-fallback-btn:hover { transform:translateY(-2px); }
+
+  /* RSVP / NEWSLETTER */
+  .rsvp-section { background:linear-gradient(135deg, #FF5733 0%, #FF8C00 50%, #FFC907 100%); color:#fff; text-align:center; }
+  .rsvp-section .section-label { color:rgba(255,255,255,0.75); }
+  .rsvp-section .section-title { color:#fff; }
+  .rsvp-sub { font-size:1.05rem; color:rgba(255,255,255,0.9); margin:1rem 0 2rem; }
+  .rsvp-inner { max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:1.5rem; }
+
+  /* Newsletter iframe */
+  .newsletter-frame-wrap {
+    border-radius:16px; overflow:hidden;
+    background:rgba(255,255,255,0.15);
+    border:2px solid rgba(255,255,255,0.35);
+    height:380px; position:relative;
+  }
+  .newsletter-frame-wrap iframe {
+    position:absolute; top:0; left:0; width:100%; height:100%; border:none;
+  }
+
+  .rsvp-divider { color:rgba(255,255,255,0.65); font-size:0.82rem; text-transform:uppercase; letter-spacing:2px; }
+  .btn-zeffy { padding:1rem 2.5rem; border-radius:100px; background:var(--deep); color:var(--sun); font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:1px; text-decoration:none; display:block; border:2px solid rgba(255,255,255,0.3); transition:transform 0.2s, background 0.2s; }
+  .btn-zeffy:hover { transform:scale(1.03); background:#111; }
+
+  /* FOOTER */
+  footer { background:#0d1a0d; color:rgba(255,255,255,0.5); text-align:center; padding:3rem 2rem; }
+  .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:#fff; letter-spacing:3px; margin-bottom:0.5rem; }
+  .footer-logo span { color:var(--sun); }
+  footer p { font-size:0.85rem; margin-bottom:0.4rem; }
+  footer a { color:var(--sky); text-decoration:none; }
+  .footer-socials { display:flex; gap:1rem; justify-content:center; margin:1.5rem 0; flex-wrap:wrap; }
+  .footer-socials a { width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.85rem; font-weight:700; transition:border-color 0.2s, color 0.2s; }
+  .footer-socials a:hover { border-color:var(--sun); color:var(--sun); }
+
+  @media(max-width:768px){
+    .nav-links { display:none; }
+    nav { padding:0.9rem 1rem; }
+    .cd-box { min-width:65px; padding:0.8rem 1rem; }
+    .cd-num { font-size:2.2rem; }
+    .zeffy-frame-wrap iframe { height:700px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Black <span>Music</span> Month</div>
+  <ul class="nav-links">
+    <li><a href="#details">Event</a></li>
+    <li><a href="#performers">Performers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#register">Register</a></li>
+    <li><a href="#rsvp">Newsletter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-sun"></div>
+  <div class="floating-notes">
+    <div class="note">♪</div><div class="note">♫</div><div class="note">♩</div>
+    <div class="note">♬</div><div class="note">♪</div><div class="note">♫</div><div class="note">♩</div>
+  </div>
+  <div class="hero-grass"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">☀️ Free Community Concert — June 12, 2026</div>
+    <h1 class="hero-title">
+      <span class="t-white">Black</span>
+      <span class="t-yellow">Music</span>
+      <span class="t-white">Month</span>
+    </h1>
+    <p class="hero-sub">A celebration of community, culture & the sounds of summer</p>
+    <div class="countdown-wrap">
+      <span class="cd-title">Concert starts in</span>
+      <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl">Minutes</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-lbl">Seconds</span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#register" class="btn-primary">Register Free →</a>
+      <a href="#details" class="btn-outline-white">Event Details</a>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C240,90 480,10 720,50 C960,90 1200,20 1440,50 L1440,90 L0,90 Z" fill="#FFFBE8"/>
+  </svg>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    ☀️ FREE COMMUNITY CONCERT &nbsp;•&nbsp; JUNE 12, 2026 &nbsp;•&nbsp; 2998 EDISON AVE, JACKSONVILLE FL &nbsp;•&nbsp; CELEBRATING BLACK MUSIC MONTH &nbsp;•&nbsp; PRESENTED BY UNITED ERA INC. &nbsp;•&nbsp; FEATURING GRAMMY AWARD WINNER KAMILLION &nbsp;•&nbsp; FREE ADMISSION — BRING THE WHOLE FAMILY &nbsp;•&nbsp;
+  </span>
+</div>
+
+<!-- EVENT DETAILS -->
+<section id="details" class="details-section">
+  <div class="container">
+    <p class="section-label">Event Details</p>
+    <h2 class="section-title">Everything You <span class="acc-sun">Need to Know</span></h2>
+    <div class="details-grid">
+      <div class="detail-card">
+        <span class="detail-icon">📅</span>
+        <h3>When</h3>
+        <p>Friday, June 12th, 2026<br>Come out and celebrate with us!</p>
+      </div>
+      <div class="detail-card">
+        <span class="detail-icon">📍</span>
+        <h3>Where</h3>
+        <p>2998 Edison Ave<br>Jacksonville, FL 32254<br><em style="font-size:0.85rem;color:#888;">Across from DJ Record Shop</em></p>
+      </div>
+      <div class="detail-card">
+        <span class="detail-icon">🎟️</span>
+        <h3>Admission</h3>
+        <p>Open to everyone in the community. No ticket needed — just show up and vibe!</p>
+        <span class="free-badge">100% Free</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-icon">💚</span>
+        <h3>Why</h3>
+        <p>Community development and support through the power of Black music, art, and culture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMERS -->
+<section id="performers" class="performer-section">
+  <div class="container">
+    <p class="section-label">Performers</p>
+    <h2 class="section-title">Who's <span style="color:var(--sun)">On Stage</span></h2>
+    <div class="performer-grid">
+      <!-- HEADLINER -->
+      <div class="performer-card headliner">
+        <div class="performer-avatar">🎤</div>
+        <span class="performer-badge">⭐ Grammy Award Winner</span>
+        <h3>Kamillion</h3>
+        <p>Headlining the night. Bringing her Grammy-winning energy straight to our community stage!</p>
+        <img src="https://i.postimg.cc/X7hPNhsq/kamillion.jpg" alt="Kamillion" class="kamillion-photo">
+      </div>
+      <!-- OPEN SLOT -->
+      <div class="performer-card">
+        <div class="performer-avatar" style="background:linear-gradient(135deg,var(--mint),var(--sky));">🎶</div>
+        <span class="performer-badge open">Open Slot — Apply Now</span>
+        <h3>Want to Perform?</h3>
+        <p>We have an open performance spot for local artists to share their talent with the community.</p>
+        <div class="signup-form-wrap">
+          <label>Your Name / Stage Name</label>
+          <input type="text" id="p-name" placeholder="Artist name">
+          <label>Email</label>
+          <input type="email" id="p-email" placeholder="your@email.com">
+          <label>Tell us about your act</label>
+          <textarea id="p-bio" placeholder="Genre, style, social links..."></textarea>
+          <button class="btn-mint" onclick="submitPerformer()">Submit to Perform 🎵</button>
+          <div class="form-msg success" id="p-msg">✅ Thanks! We'll be in touch soon.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-text">
+        <p class="section-label">Presented By</p>
+        <h2 class="section-title">United <span class="acc-lime">Era</span> Inc.</h2>
+        <p style="margin-top:1.5rem;">United Era Inc. is a 501(c)(3) non-profit organization serving as a unifying force for Jacksonville's 1.3 million residents — fostering community, celebrating diversity, and promoting understanding and cooperation.</p>
+        <p>Their vision: a world where every individual feels supported, empowered, and connected, living with purpose and pursuing their potential.</p>
+        <p>This free concert is part of their ongoing commitment to community building through events and programs throughout the year.</p>
+        <a href="https://www.unitedera.org/" target="_blank" class="btn-primary" style="margin-top:0.5rem;">Visit United Era →</a>
+      </div>
+      <div class="about-visual">
+        <div class="stat-card"><span class="stat-num">1.3M</span><span class="stat-lbl">Jacksonville Residents</span></div>
+        <div class="stat-card"><span class="stat-num">501c3</span><span class="stat-lbl">Non-Profit Org</span></div>
+        <div class="stat-card"><span class="stat-num">FREE</span><span class="stat-lbl">Always Free Admission</span></div>
+        <div class="stat-card"><span class="stat-num">JAX</span><span class="stat-lbl">Rooted in Jacksonville</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="location" class="map-section">
+  <div class="container">
+    <p class="section-label">Getting There</p>
+    <h2 class="section-title">Find <span class="acc-coral">Us</span></h2>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d17486.70246289598!2d-81.7201152!3d30.4359023!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e5b9c584a4e1d1%3A0x3af523156ce569d9!2s2998%20Edison%20Ave%2C%20Jacksonville%2C%20FL%2032254!5e1!3m2!1sen!2sus!4v1778537846223!5m2!1sen!2sus"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div class="map-address">
+      <span>📍</span>
+      <p><strong>2998 Edison Ave, Jacksonville, FL 32254</strong><br>Across from DJ Record Shop</p>
+      <a href="https://maps.google.com/?q=2998+Edison+Ave+Jacksonville+FL+32254" target="_blank" class="directions-btn">Get Directions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="register-section">
+  <div class="container">
+    <p class="section-label">Secure Your Spot</p>
+    <h2 class="section-title">Register <span class="acc-sun">Now</span></h2>
+    <p class="register-intro">Free registration — just let us know you're coming!</p>
+    <div class="zeffy-frame-wrap">
+      <iframe
+        title="Registration form powered by Zeffy"
+        src="https://www.zeffy.com/en-US/embed/ticketing/jax-black-music-fest"
+        allowpaymentrequest
+        allowtransparency="true"
+        allow="payment">
+      </iframe>
+    </div>
+    <!-- Backup button in case iframe is blocked -->
+    <a href="https://www.zeffy.com/en-US/ticketing/jax-black-music-fest" target="_blank" class="zeffy-fallback-btn">
+      🎟️ Can't see the form? Register here →
+    </a>
+  </div>
+</section>
+
+<!-- NEWSLETTER + DONATE -->
+<section id="rsvp" class="rsvp-section">
+  <div class="container">
+    <p class="section-label">Stay Connected</p>
+    <h2 class="section-title">Get <span style="color:var(--deep)">Updates</span></h2>
+    <p class="rsvp-sub">Sign up for our newsletter to stay updated on performers, times, and everything happening at the concert.</p>
+    <div class="rsvp-inner">
+      <!-- Newsletter embed -->
+      <div class="newsletter-frame-wrap">
+        <iframe
+          title="Newsletter signup powered by Zeffy"
+          src="https://www.zeffy.com/en-US/embed/newsletter-form/sign-up-for-our-newsletter-77"
+          allowtransparency="true">
+        </iframe>
+      </div>
+      <!-- Backup newsletter link -->
+      <a href="https://www.zeffy.com/en-US/newsletter-form/sign-up-for-our-newsletter-77" target="_blank" class="btn-zeffy" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.5);">
+        📧 Sign Up for Newsletter →
+      </a>
+      <div class="rsvp-divider">— or support the cause —</div>
+      <a href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-14893" target="_blank" class="btn-zeffy">💛 Donate via Zeffy</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Black <span>Music</span> Month</div>
+  <p>A free community concert presented by <a href="https://www.unitedera.org/" target="_blank">United Era Inc.</a></p>
+  <p>June 12, 2026 &nbsp;•&nbsp; 2998 Edison Ave, Jacksonville, FL 32254</p>
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/unitederainc/" target="_blank">IG</a>
+    <a href="https://www.facebook.com/UnitedEraInc" target="_blank">FB</a>
+    <a href="https://www.youtube.com/@UnitedEraINC" target="_blank">YT</a>
+    <a href="mailto:Marcera@unitedera.org">✉</a>
+  </div>
+  <p style="font-size:0.75rem;margin-top:1rem;color:rgba(255,255,255,0.25);">© 2026 United Era Inc. All rights reserved.</p>
+</footer>
+
+<script>
+// COUNTDOWN
+(function(){
+  var target = new Date('June 12, 2026 12:00:00').getTime();
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function tick(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      ['days','hours','mins','secs'].forEach(function(id){ document.getElementById('cd-'+id).textContent='00'; });
+      return;
+    }
+    document.getElementById('cd-days').textContent  = pad(Math.floor(diff/86400000));
+    document.getElementById('cd-hours').textContent = pad(Math.floor((diff%86400000)/3600000));
+    document.getElementById('cd-mins').textContent  = pad(Math.floor((diff%3600000)/60000));
+    document.getElementById('cd-secs').textContent  = pad(Math.floor((diff%60000)/1000));
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// PERFORMER FORM
+function submitPerformer(){
+  var n = document.getElementById('p-name').value;
+  var e = document.getElementById('p-email').value;
+  if(!n || !e){ alert('Please fill in your name and email.'); return; }
+  document.getElementById('p-msg').classList.add('show');
+  ['p-name','p-email','p-bio'].forEach(function(id){ document.getElementById(id).value=''; });
+}
+</script>
+</body>
+</html>
